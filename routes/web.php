@@ -14,7 +14,9 @@ Route::get('/email', function () {
 
 
 Route::get('/cilist', function () {
-    return view('cilist');
+    return view('cilist', [
+        'employee' => Employee::all()
+    ]);
 });
 
 Route::get('/server', function () {

@@ -1,62 +1,72 @@
 <x-layout>
 
-    <x-slot:heading>
-        User
-    </x-slot:heading>
+   <x-slot:heading>
+      User 
+   </x-slot:heading>
 
-<div class="bg-[#7a4f35] rounded-xl shadow-lg overflow-hidden w-full">
+   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 p-6">
 
-    <!-- Table header -->
-    <div class="grid grid-cols-5 gap-4 px-6 py-4 text-sm font-semibold text-[#563D2D] bg-[#f5f1eb] border-b border-gray-400">
-        <div>User</div>
-        <div>Department</div>
-        <div>PC</div>
-        <div>Status</div>
-        <div>Action</div>
-    </div>
+      @foreach ($employee as $em)
 
-    <!-- Table rows -->
-    @foreach ($employee as $em)
-    <a href="/users/{{ $em['id'] }}" class="block">
-        <div class="grid grid-cols-5 gap-4 px-6 py-4 items-center hover:bg-[#563D2D] transition cursor-pointer border-b border-gray-600">
+        <!-- CARD START -->
+        <a href="/users/{{ $em['id'] }}">
 
-            <!-- User -->
-            <div class="flex items-center gap-3 overflow-hidden">
-                <img class="w-10 h-10 rounded-full flex-shrink-0" src="/images/bilo.jpg" alt="">
-                <span class="text-white text-sm font-medium truncate">
-                    {{ $em['name'] }}
+          <div class="relative bg-[#0f172a] p-5 border border-gray-700 rounded-xl shadow-md hover:shadow-xl hover:scale-105 transition duration-300">
+
+
+            <!-- Card content -->
+            <div class="flex flex-col items-center text-center">
+
+              <!-- Image -->
+              <img 
+                class="w-16 h-16 mb-3 rounded-full ring-2 ring-[#563D2D] object-cover"
+                src="{{ asset('images/' . $em['image']) }}"
+               
+                alt="profile"
+              />
+
+              <!-- Name -->
+              <h5 class="text-sm font-semibold text-white">
+                {{$em['name']}}
+              </h5>
+
+              <!-- Department -->
+              <span class="text-xs text-gray-400">
+                {{$em['department']}}
+              </span>
+
+              <!-- Status -->
+              <span class="text-green-400 text-xs flex items-center gap-1 mt-1">
+                <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                Active
+              </span>
+
+              <!-- PC Badge -->
+              <div class="flex mt-3 items-center gap-2">
+
+                <span class="flex items-center gap-2 bg-[#563D2D] font-bold text-white text-xs px-3 py-1 rounded-full">
+
+                  <!-- PC Icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 4h18v12H3zM9 20h6M12 16v4" />
+                  </svg>
+
+                 PC {{$em['pc']}}
+
                 </span>
+
+              </div>
+
             </div>
 
-            <!-- Department -->
-            <div class="text-gray-100 text-sm truncate">
-                {{ $em['department'] }}
-            </div>
+          </div>
 
-            <!-- PC -->
-            <div>
-                <span class="bg-[#563D2D] text-white text-xs px-2 py-1 rounded">
-                    {{ $em['pc'] }}
-                </span>
-            </div>
+        </a>
+        <!-- CARD END -->
 
-            <!-- Status -->
-            <div>
-                <span class="text-green-400 text-sm flex items-center gap-2">
-                    <span class="w-2 h-2 bg-green-400 rounded-full"></span>
-                    Active
-                </span>
-            </div>
+      @endforeach
 
-            <!-- Action -->
-            <div class="text-gray-300 text-center">
-                ⋮
-            </div>
-
-        </div>
-    </a>
-    @endforeach
-
-</div>
+   </div>
 
 </x-layout>
